@@ -387,6 +387,17 @@
         .button, .service-card, .project img, .price-card { transition: none; }
       }
 
+      #subscription-dialog { width: min(92vw, 480px); max-height: 90dvh; padding: 24px; border: 1px solid var(--line); border-radius: 16px; }
+      #subscription-dialog::backdrop { background: rgba(16, 27, 53, .65); }
+      #subscription-form { display: grid; gap: 8px; }
+      #subscription-form p, #subscription-form h2 { margin: 0; }
+      #subscription-form label { display: grid; gap: 3px; }
+      #subscription-form input:not([type=checkbox]) { width: 100%; padding: 8px; border: 1px solid #8793a3; border-radius: 6px; }
+      #subscription-form .subscription-consent { display: flex; align-items: baseline; gap: 8px; }
+      #subscription-close { justify-self: end; min-width: 36px; border: 1px solid var(--line); border-radius: 6px; background: white; cursor: pointer; }
+      #subscription-error { color: #9d2222; }
+      #subscription-form a { text-decoration: underline; }
+      .subscription-start[hidden] { display: none; }
     </style>
     <link rel="icon" type="image/svg+xml" href="tawasul-mark.svg">
   </head>
@@ -557,6 +568,7 @@
             <h2>اختر نقطة البداية المناسبة لك</h2>
             <p>باقات شهرية لإدارة منصات التواصل الاجتماعي وصناعة محتوى يناسب أهدافك.</p>
           </div>
+          <p id="subscription-return" class="pricing-note" role="status" hidden>عدت من بوابة Paymob. راجع نتيجة العملية في صفحة الدفع أو تواصل معنا للتحقق من حالة الاشتراك.</p>
           <div class="pricing-grid">
             <article class="price-card price-card-silver">
               <h3><span class="plan-mark" aria-hidden="true">🥈</span>الباقة الفضية</h3>
@@ -573,7 +585,7 @@
                 <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تقرير أداء شهري</li>
                 <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>إدارة الإعلانات بكافة المنصات (ميزانية الإعلان على العميل)</li>
               </ul>
-              <a class="button button-dark" href="https://wa.me/966544835151?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%81%D8%B6%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer">اختر الباقة</a>
+              <button type="button" class="button button-dark subscription-start" data-plan="silver" hidden>اشترك عبر Paymob</button>
             </article>
             <article class="price-card featured price-card-gold">
               <span class="popular-label">الأكثر طلباً</span>
@@ -591,7 +603,7 @@
                 <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تقرير أداء شهري</li>
                 <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>إدارة الإعلانات بكافة المنصات (ميزانية الإعلان على العميل)</li>
               </ul>
-              <a class="button" href="https://wa.me/966544835151?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer">اختر الباقة</a>
+              <button type="button" class="button subscription-start" data-plan="gold" hidden>اشترك عبر Paymob</button>
             </article>
             <article class="price-card price-card-diamond">
               <h3><span class="plan-mark" aria-hidden="true">💎</span>الباقة الماسية</h3>
@@ -608,7 +620,7 @@
                 <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تقرير أداء شهري</li>
                 <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>إدارة الإعلانات بكافة المنصات (ميزانية الإعلان على العميل)</li>
               </ul>
-              <a class="button button-dark" href="https://wa.me/966544835151?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer">اختر الباقة</a>
+              <button type="button" class="button button-dark subscription-start" data-plan="diamond" hidden>اشترك عبر Paymob</button>
             </article>
           </div>
           <aside class="ad-budget-note" role="note">
@@ -834,5 +846,21 @@
       }
 
     </script>
+    <dialog id="subscription-dialog" aria-labelledby="subscription-title">
+      <form id="subscription-form">
+        <button type="button" id="subscription-close" aria-label="إغلاق">×</button>
+        <h2 id="subscription-title"></h2>
+        <p id="subscription-summary"></p>
+        <label>الاسم الأول<input name="firstName" autocomplete="given-name" maxlength="80" required></label>
+        <label>اسم العائلة<input name="lastName" autocomplete="family-name" maxlength="80" required></label>
+        <label>البريد الإلكتروني<input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required></label>
+        <label>رقم الجوال مع رمز الدولة<input name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="+9665XXXXXXXX" maxlength="22" required></label>
+        <label class="subscription-consent"><input name="consent" type="checkbox" required>أوافق على الخصم التلقائي للمبلغ الموضح كل 30 يوماً حتى الإلغاء.</label>
+        <p>لإلغاء التجديد، <a href="#contact" id="subscription-contact">تواصل معنا</a>.</p>
+        <p id="subscription-error" role="alert"></p>
+        <button type="submit" class="button">المتابعة إلى Paymob</button>
+      </form>
+    </dialog>
+    <script src="/paymob-checkout.js?v=2" defer></script>
   </body>
 </html>
