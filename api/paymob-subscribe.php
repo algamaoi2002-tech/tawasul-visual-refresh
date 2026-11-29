@@ -65,13 +65,19 @@ if (!$planId || !$integration || !$secret || !$public || empty($config['hmac_sec
     reply(503, ['error' => 'الدفع الإلكتروني غير متاح حالياً.']);
 }
 
+$paymentMethods = [$integration];
+$applePayIntegration = filter_var($config['apple_pay_integration_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+if ($applePayIntegration && $applePayIntegration !== $integration) {
+    $paymentMethods[] = $applePayIntegration;
+}
+
 $origin = $config['site_origin'] ?? 'https://tawasul-digital.com';
 $callback = rtrim($origin, '/') . '/api/paymob-callback.php';
 $reference = 'tawasul-' . $plan . '-' . bin2hex(random_bytes(16));
 $request = [
     'amount' => $amount,
     'currency' => 'SAR',
-    'payment_methods' => [$integration],
+    'payment_methods' => $paymentMethods,
     'subscription_plan_id' => $planId,
     'items' => [['name' => $name, 'amount' => $amount, 'quantity' => 1, 'description' => 'اشتراك كل 30 يوماً']],
     'billing_data' => $billing,
