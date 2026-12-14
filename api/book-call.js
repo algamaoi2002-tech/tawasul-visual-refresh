@@ -1,4 +1,4 @@
-const emailRecipient = "algamaoi2002@hotmail.com";
+const emailRecipient = "support@tawasul-digital.com";
 const whatsappRecipient = "966544835151";
 const maxBodyLength = 10000;
 
